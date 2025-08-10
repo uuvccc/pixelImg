@@ -1,0 +1,101 @@
+<!-- 主容器 -->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">像素化图片处理</text>
+    <text class="subtitle">将您的图片转换为像素艺术</text>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 左侧：画布区域 -->
+    <view class="canvas-section">
+      <view class="canvas-container">
+        <canvas style="width: 300px; height: 200px; border: 1px solid #e0e0e0; background-color: #f8f9fa; border-radius: 12px;" canvas-id="firstCanvas" id="firstCanvas"></canvas>
+        <view class="canvas-placeholder" wx:if="{{imgsrc.length === 0}}">
+          <text class="placeholder-icon">🖼️</text>
+          <text class="placeholder-text">请先上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 右侧：控制面板 -->
+    <view class="control-section">
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button class="action-button primary" bindtap="upload">
+          <text class="button-icon">📁</text>
+          <text class="button-text">上传</text>
+        </button>
+        <button class="action-button secondary" bindtap="download">
+          <text class="button-icon">💾</text>
+          <text class="button-text">下载</text>
+        </button>
+      </view>
+
+      <!-- 控制面板 -->
+      <view class="control-panel">
+        <view class="panel-header">
+          <text class="panel-title">处理参数</text>
+        </view>
+        
+        <!-- 阈值控制 -->
+        <view class="control-item">
+          <view class="control-label">
+            <text class="label-icon">⚖️</text>
+            <text class="label-text">阈值</text>
+            <text class="label-value">{{currentThreshold}}</text>
+          </view>
+          <slider class="control-slider" bindchange="slider4change" min="0" max="255" value="128" activeColor="#667eea" backgroundColor="#e0e0e0"/>
+        </view>
+
+        <!-- 缩放控制 -->
+        <view class="control-item">
+          <view class="control-label">
+            <text class="label-icon">🔍</text>
+            <text class="label-text">像素大小</text>
+            <text class="label-value">{{scale * 100}}%</text>
+          </view>
+          <slider class="control-slider" bindchange="bcf" min="1" max="100" value="50" activeColor="#667eea" backgroundColor="#e0e0e0"/>
+        </view>
+
+        <!-- 模式选择 -->
+        <view class="control-item">
+          <view class="control-label">
+            <text class="label-icon">🎨</text>
+            <text class="label-text">模式</text>
+          </view>
+          <view class="mode-selector">
+            <view class="mode-option {{mode == 1 ? 'active' : ''}}" bindtap="setMode" data-mode="1">
+              <text class="mode-icon">⚫</text>
+              <text class="mode-text">黑白</text>
+            </view>
+            <view class="mode-option {{mode == 0 ? 'active' : ''}}" bindtap="setMode" data-mode="0">
+              <text class="mode-icon">🌈</text>
+              <text class="mode-text">彩色</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 反馈按钮 -->
+      <view class="feedback-section">
+        <button class="feedback-button" open-type="feedback">
+          <text class="feedback-icon">💬</text>
+          <text class="feedback-text">反馈意见</text>
+        </button>
+      </view>
+
+      <!-- 客服聊天按钮 -->
+      <view class="customer-service-section">
+        <button class="customer-service-button" open-type="contact">
+          <text class="customer-service-icon">👨‍💼</text>
+          <text class="customer-service-text">联系客服</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+
