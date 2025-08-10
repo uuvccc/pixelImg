@@ -29,7 +29,6 @@ $RECYCLE.BIN/
 node_modules/
 
 project.config.json
-project.config.template.json
 config.js
 !config.template.js
 !project.private.config.json
